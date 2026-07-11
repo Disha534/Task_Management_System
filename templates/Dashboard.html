@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Management</title>
+
+    <!-- Flask Static CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="brand">Task <span>Management</span></div>
+
+    <div style="display:flex; align-items:center; gap:16px;">
+        <span class="who" id="whoami"></span>
+        <button id="logoutBtn">Log out</button>
+    </div>
+</div>
+
+<div class="page">
+    <div class="card wide">
+
+        <h1 class="form-title">Assign a Task</h1>
+
+        <form id="taskForm">
+
+            <div class="field">
+                <label for="taskId">Task ID</label>
+                <div class="readonly-value" id="taskId">
+                    Auto-generated on submit
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="employeeSelect">Employee Name</label>
+                <select id="employeeSelect" required>
+                    <option value="">Select an employee...</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="taskTitle">Task Title</label>
+                <select id="taskTitle" required>
+                    <option value="">Select...</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="completed">Completed</label>
+                <select id="completed" required>
+                    <option value="false">false</option>
+                    <option value="true">true</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Submit
+            </button>
+
+            <div class="error-msg" id="taskError"></div>
+
+        </form>
+
+        <div class="section-gap">
+
+            <h1 class="form-title" style="font-size:1.1rem;">
+                Tasks
+            </h1>
+
+            <table class="task-table">
+
+                <thead>
+                    <tr>
+                        <th>Task ID</th>
+                        <th>Employee</th>
+                        <th>Title</th>
+                        <th>Completed</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="taskRows">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- Flask Static JavaScript -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

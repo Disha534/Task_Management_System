@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign in · Task Management</title>
+
+    <!-- Flask Static CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="login-wrap">
+    <div class="card">
+        <h1 class="form-title">Task Management</h1>
+
+        <form id="loginForm">
+            <div class="field">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+                Sign in
+            </button>
+
+            <div class="error-msg" id="errorMsg"></div>
+        </form>
+
+        <div class="hint">
+            Default admin account: <strong>admin</strong> /
+            <strong>admin123</strong>
+        </div>
+    </div>
+</div>
+
+<!-- Flask Static JS -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const errorEl = document.getElementById('errorMsg');
+
+    errorEl.textContent = '';
+
+    try {
+        const res = await apiPost('/api/login', {
+            username,
+            password
+        });
+
+        if (res.ok) {
+            // Redirect to Flask dashboard route
+            window.location.href = "/dashboard";
+        } else {
+            errorEl.textContent = res.data.error || 'Login failed';
+        }
+    } catch (err) {
+        errorEl.textContent = 'Could not reach the server.';
+    }
+});
+</script>
+
+</body>
+</html>

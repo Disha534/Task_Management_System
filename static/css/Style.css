@@ -1,0 +1,192 @@
+:root {
+  --ink: #1c2430;
+  --ink-soft: #55606e;
+  --paper: #f6f7f5;
+  --panel: #ffffff;
+  --line: #d7dbdd;
+  --accent: #2f5d50;
+  --accent-soft: #e4ede9;
+  --danger: #b3441e;
+  --radius: 6px;
+  --font-display: 'Georgia', 'Iowan Old Style', serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.topbar .brand {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+.topbar .brand span { color: #9fc4b6; }
+.topbar .who { font-size: 0.85rem; color: #c9cfd4; }
+.topbar button {
+  background: transparent;
+  border: 1px solid #555;
+  color: #eee;
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.topbar button:hover { border-color: #9fc4b6; color: #9fc4b6; }
+
+/* ---------- Layout ---------- */
+.page {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 520px;
+  height: fit-content;
+  padding: 32px;
+  box-shadow: 0 1px 3px rgba(28, 36, 48, 0.06);
+}
+.card.wide { max-width: 760px; }
+
+h1.form-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  margin: 0 0 24px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--ink);
+}
+
+/* ---------- Login ---------- */
+.login-wrap {
+  margin: auto;
+  width: 100%;
+  max-width: 380px;
+}
+.login-wrap .card { margin-top: 60px; }
+
+/* ---------- Form elements ---------- */
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.field input[type="text"],
+.field input[type="password"],
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+}
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.field .readonly-value {
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  background: #fafaf9;
+}
+
+.btn {
+  display: inline-block;
+  padding: 11px 22px;
+  border-radius: var(--radius);
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #234a40; }
+.btn-full { width: 100%; }
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+.error-msg {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-top: 10px;
+  min-height: 1em;
+}
+.hint {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  margin-top: 18px;
+  text-align: center;
+}
+
+/* ---------- Task table ---------- */
+table.task-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+table.task-table th {
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--ink);
+  padding: 8px 10px;
+}
+table.task-table td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--line);
+}
+table.task-table tr:hover td { background: var(--accent-soft); }
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge.true { background: var(--accent-soft); color: var(--accent); }
+.badge.false { background: #f1e4dc; color: var(--danger); }
+
+.section-gap { margin-top: 36px; }
